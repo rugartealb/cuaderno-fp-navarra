@@ -1169,7 +1169,10 @@ textarea.fp-input { min-height: 96px; resize: vertical; line-height: 1.45; }
       '<div class="tf-fila"><label class="tf-campo"><span>Nombre del instrumento</span><input type="text" class="fp-input" data-f="instr_nombre" maxlength="120" placeholder="Igual que el procedimiento"></label>' +
       '<label class="tf-campo"><span>Tipo (art. 16.2)</span><select class="fp-select" data-f="tipo_art16">' + cat.listas.tipo_art16.map(function (t) { return '<option value="' + t + '">' + esc(NOMBRES_ART16[t] || t) + '</option>'; }).join('') + '</select></label></div>' +
       '<div class="tf-campo"><span>Herramienta de valoración (siempre da una nota 0-10)</span>' +
-      seg('herr', [['nota_directa', 'Nota directa'], ['lista_cotejo', 'Lista de cotejo'], ['rubrica', 'Rúbrica 4 niveles'], ['existente', 'Una que ya tengo']], 'nota_directa') + '</div>' +
+      seg('herr', [['nota_directa', 'Nota directa'], ['plantilla', 'Plantilla lista'], ['lista_cotejo', 'Lista de cotejo'], ['rubrica', 'Rúbrica 4 niveles'], ['existente', 'Una que ya tengo']], 'nota_directa') + '</div>' +
+      '<label class="tf-campo tf-oculto" data-herr-plantilla><span>Plantilla (con ítems y descriptores ya escritos)</span><select class="fp-select" data-f="herr_plantilla">' +
+      (cat.plantillas || []).map(function (p) { return '<option value="' + esc(p.id) + '" data-art16="' + esc(p.tipo_art16) + '">' + esc(p.nombre) + (p.items ? ' (' + p.items + ')' : '') + '</option>'; }).join('') + '</select>' +
+      '<span class="tf-ayuda">Se copia a «Herramientas», donde podrás editarla y vincular cada ítem a sus CE.</span></label>' +
       '<label class="tf-campo tf-oculto" data-herr-items><span>Ítems (uno por línea)</span><textarea class="fp-input" rows="3" data-f="items" placeholder="Prepara el material\nSigue el procedimiento\nAplica las normas de seguridad"></textarea>' +
       '<span class="tf-ayuda" data-herr-ayuda></span></label>' +
       '<label class="tf-campo tf-oculto" data-herr-existente><span>Herramienta</span><select class="fp-select" data-f="herr_id">' +
@@ -1177,10 +1180,16 @@ textarea.fp-input { min-height: 96px; resize: vertical; line-height: 1.45; }
       '</div>';
   }
   function activarInstrNuevo(raiz) {
+    // Al elegir plantilla se propone su tipo de instrumento (art. 16.2); el profesor puede cambiarlo.
+    var selPl = $('[data-f=herr_plantilla]', raiz);
+    function ponerArt16() { var o = selPl && selPl.options[selPl.selectedIndex]; if (o && o.getAttribute('data-art16')) $('[data-f=tipo_art16]', raiz).value = o.getAttribute('data-art16'); }
+    if (selPl) selPl.addEventListener('change', ponerArt16);
     activarSeg($('[data-instr-nuevo]', raiz), function (n, v) {
       if (n !== 'herr') return;
       $('[data-herr-items]', raiz).classList.toggle('tf-oculto', v !== 'lista_cotejo' && v !== 'rubrica');
       $('[data-herr-existente]', raiz).classList.toggle('tf-oculto', v !== 'existente');
+      $('[data-herr-plantilla]', raiz).classList.toggle('tf-oculto', v !== 'plantilla');
+      if (v === 'plantilla') ponerArt16();
       $('[data-herr-ayuda]', raiz).textContent = v === 'rubrica' ? 'Niveles: Insuficiente (2,5) · En proceso (5) · Bien (7,5) · Excelente (10). Podrás afinar descriptores en Herramientas.' : 'Nota = 10 × ítems logrados / total.';
     });
   }
@@ -1188,6 +1197,7 @@ textarea.fp-input { min-height: 96px; resize: vertical; line-height: 1.45; }
     var tipo = valorSeg(raiz, 'herr');
     var n = { nombre: $('[data-f=instr_nombre]', raiz).value.trim(), tipo_art16: $('[data-f=tipo_art16]', raiz).value };
     if (tipo === 'existente') n.herr_id = $('[data-f=herr_id]', raiz).value;
+    else if (tipo === 'plantilla') n.herrNueva = { plantilla: $('[data-f=herr_plantilla]', raiz).value };
     else n.herrNueva = { tipo: tipo, items: $('[data-f=items]', raiz).value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean) };
     return n;
   }
