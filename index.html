@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuaderno del profesor FP Navarra</title>
+<meta name="description" content="Manual de usuario del Cuaderno del profesor FP Navarra: plantilla de Google Sheets para evaluar módulos de FP conforme a la OF 46/2026.">
+<meta name="author" content="Ramón Ugarte Albizu">
+<style>
+  :root {
+    --fp-primario: #C4161C; --fp-primario-osc: #9B1016; --fp-primario-claro: #FDECEC;
+    --fp-acento: #7A5C1E; --fp-acento-claro: #F7F0E1;
+    --fp-fondo: #F6F7F9; --fp-superficie: #FFFFFF; --fp-superficie-2: #EEF1F4;
+    --fp-texto: #1F2933; --fp-texto-suave: #52606D; --fp-borde: #D9DEE3; --fp-info: #0F6DAC;
+    --fp-sobre-primario: #FFFFFF;
+    --fp-radio: 8px; --fp-radio-lg: 14px;
+    --fp-sombra: 0 1px 2px rgba(16,24,40,.06), 0 2px 8px rgba(16,24,40,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fp-primario: #E5484D; --fp-primario-osc: #FF8589; --fp-primario-claro: #3B1416;
+      --fp-acento: #D9B76A; --fp-acento-claro: #2E2614;
+      --fp-fondo: #111418; --fp-superficie: #1A1F25; --fp-superficie-2: #232A31;
+      --fp-texto: #E6E9ED; --fp-texto-suave: #A3AEB9; --fp-borde: #333C45; --fp-info: #6CB4E8;
+      --fp-sobre-primario: #111418;
+      --fp-sombra: 0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--fp-fondo); color: var(--fp-texto);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--fp-primario-osc); }
+  a:focus-visible { outline: 3px solid var(--fp-info); outline-offset: 2px; border-radius: 4px; }
+  .franja { height: 6px; background: var(--fp-primario); }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 16px 24px; }
+  .eyebrow { color: var(--fp-acento); font-weight: 600; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
+  .lead { color: var(--fp-texto-suave); font-size: 1.1rem; margin: 0 0 28px; max-width: 62ch; }
+  .acciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 0 0 36px; }
+  .tarjeta {
+    display: flex; flex-direction: column; gap: 6px; padding: 20px;
+    background: var(--fp-superficie); border: 1px solid var(--fp-borde); border-radius: var(--fp-radio-lg);
+    box-shadow: var(--fp-sombra); text-decoration: none; color: var(--fp-texto);
+    transition: border-color .15s, transform .15s;
+  }
+  .tarjeta:hover { border-color: var(--fp-primario); transform: translateY(-1px); }
+  .tarjeta strong { font-size: 1.08rem; color: var(--fp-primario-osc); }
+  .tarjeta span { color: var(--fp-texto-suave); font-size: .92rem; }
+  .tarjeta.principal { background: var(--fp-primario); border-color: var(--fp-primario); }
+  .tarjeta.principal strong, .tarjeta.principal span { color: var(--fp-sobre-primario); }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--fp-primario-claro); }
+  ul { padding-left: 1.2em; margin: 0; }
+  li { margin: 4px 0; }
+  .nota { background: var(--fp-acento-claro); border-left: 4px solid var(--fp-acento); border-radius: var(--fp-radio); padding: 12px 16px; margin: 24px 0 0; font-size: .95rem; }
+  footer { max-width: 860px; margin: 0 auto; padding: 24px 16px 40px; color: var(--fp-texto-suave); font-size: .88rem; border-top: 1px solid var(--fp-borde); }
+  footer p { margin: 4px 0; }
+  .num { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="franja" aria-hidden="true"></div>
+<main>
+  <p class="eyebrow">Formación Profesional · Navarra</p>
+  <h1>Cuaderno del profesor FP Navarra</h1>
+  <p class="lead">Una plantilla de Google Sheets con Apps Script para planificar, recoger evidencias y calcular propuestas de calificación de un módulo de FP por resultados de aprendizaje, conforme a la OF 46/2026 y la Res 668/2026.</p>
+
+  <div class="acciones">
+    <a class="tarjeta principal" href="manual.html">
+      <strong>Leer el manual en línea</strong>
+      <span>Con índice lateral y capturas ampliables.</span>
+    </a>
+    <a class="tarjeta" href="manual-usuario.pdf" download>
+      <strong>Descargar en PDF</strong>
+      <span class="num">Para imprimir o leer sin conexión · 10,3 MB</span>
+    </a>
+
+    <a class="tarjeta" href="captura-offline.html">
+      <strong>Captura sin conexión</strong>
+      <span>Página para registrar evidencias en el taller cuando no hay red.</span>
+    </a>
+  </div>
+
+  <h2>Qué incluye</h2>
+  <ul>
+    <li>Calendario con festivos nacionales y de centro, horario y temporalización.</li>
+    <li>RA, CE y competencias del currículo navarro, con procedimientos, instrumentos y herramientas.</li>
+    <li>Captura de evidencias desde el ordenador, el móvil o la tablet, también sin conexión.</li>
+    <li>Dos propuestas de nota (por RA y por unidades de trabajo); la calificación final la decide el profesorado.</li>
+    <li>Informes, registro de cambios y avisos de coherencia.</li>
+  </ul>
+
+  <p class="nota">Todas las capturas del manual se han hecho con el libro de ejemplo, con alumnado ficticio.</p>
+</main>
+<footer>
+  <p>Cuaderno FP · © Ramón Ugarte Albizu 2026 · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener">CC BY-NC-SA 4.0</a></p>
+  <p class="num">Versión 1.0.0 · manual actualizado el 10 de diciembre de 2026</p>
+</footer>
+</body>
+</html>
