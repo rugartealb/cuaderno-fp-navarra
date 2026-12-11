@@ -2249,7 +2249,7 @@ font-family: inherit;
     <div>
     <div class="quarto-title-meta-heading">Fecha de publicación</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">10 de diciembre de 2026</p>
+      <p class="date">11 de diciembre de 2026</p>
     </div>
   </div>
   
@@ -2518,13 +2518,16 @@ Nota
 </section>
 <section id="sec-2" class="level2">
 <h2 class="anchored" data-anchor-id="sec-2">2. Instalación y primer arranque</h2>
-<p>La instalación se hace una sola vez. En resumen:</p>
+<p>No hace falta instalar programas ni saber de hojas de cálculo: el cuaderno es un archivo de Google Sheets que copias en tu Drive. Se hace <strong>una vez por módulo y grupo</strong>.</p>
 <ol type="1">
-<li>Crea una hoja de cálculo nueva con tu cuenta <strong>@educacion.navarra.es</strong>.</li>
-<li>Copia el código de la carpeta <code>src/</code> en <em>Extensiones › Apps Script</em> (o súbelo con <code>clasp push</code>).</li>
-<li>Recarga la hoja. Aparece el menú <strong>📘 Cuaderno FP</strong>.</li>
-<li>Pulsa <strong>📘 Cuaderno FP › 🛠 Mantenimiento › 🛠 Instalar / reparar</strong>. La primera vez Google pide permisos (<a href="#sec-19-1">§19.1</a>).</li>
+<li>Entra en Google con tu cuenta <strong>@educacion.navarra.es</strong>.</li>
+<li>En la web del manual, pulsa <strong>Crear mi copia en Google Drive</strong>. Mientras ese botón no esté disponible, pide el enlace de la plantilla a quien te haya hablado del cuaderno.</li>
+<li>Google te pregunta si quieres hacer una copia: pulsa <strong>Hacer una copia</strong>. El cuaderno se guarda en tu unidad y se abre.</li>
+<li>Ponle un nombre que te diga qué es, por ejemplo «0361 Redes · 1.º ITT-A · 2026-2027». Para ello, haz clic en el nombre del archivo, arriba a la izquierda.</li>
+<li>Espera unos segundos: en la barra de menús, a la derecha de <em>Ayuda</em>, aparece <strong>📘 Cuaderno FP</strong>. Si no sale, recarga la página.</li>
+<li>Pulsa <strong>📘 Cuaderno FP › 🛠 Mantenimiento › 🛠 Instalar / reparar</strong>. La primera vez Google te pide permiso para que el cuaderno funcione: acepta (<a href="#sec-2-2">§2.2</a>).</li>
 </ol>
+<p>¿Otro módulo u otro grupo? Haz otra copia. Cada archivo es independiente.</p>
 <section id="sec-2-1" class="level3">
 <h3 class="anchored" data-anchor-id="sec-2-1">2.1 El instalador</h3>
 <p>El instalador muestra cada paso con su progreso: crear las hojas, poner cabeceras, desplegables, colores del cuaderno, protecciones y fórmulas. Si algo falla, se detiene sin borrar nada y te deja reintentar desde el paso que ha fallado.</p>
@@ -2543,6 +2546,7 @@ Figura 1: El instalador al terminar
 </section>
 <section id="sec-2-2" class="level3">
 <h3 class="anchored" data-anchor-id="sec-2-2">2.2 Permisos</h3>
+<p>Google muestra una ventana para pedir permiso: elige tu cuenta educativa y pulsa <strong>Permitir</strong>. Si aparece el aviso «Google no ha verificado esta aplicación», es normal: pulsa <em>Configuración avanzada</em> y después <em>Ir a…</em> (<a href="#sec-19-1">§19.1</a>).</p>
 <p>El cuaderno solo pide ver y editar <strong>esta</strong> hoja, mostrar ventanas, conocer tu correo (para anotar quién registra cada evidencia) y gestionar el activador que apunta en el historial los cambios hechos a mano. La programación didáctica pide además Google Docs y Drive la primera vez que generas el documento. Detalle en <a href="#sec-19-1">§19.1</a>.</p>
 </section>
 <section id="sec-2-3" class="level3">
@@ -3276,6 +3280,16 @@ Figura 38: Menú de la captura
 <section id="sec-12-1" class="level3">
 <h3 class="anchored" data-anchor-id="sec-12-1">12.1 La web app</h3>
 <p><strong>📱 Abrir web app (móvil/tablet)</strong> muestra el enlace de la captura. Ábrelo en el móvil o la tablet <strong>con tu cuenta educativa</strong> y añádelo a la pantalla de inicio. Solo entran cuentas del dominio permitido que sean editoras del cuaderno.</p>
+<p><strong>La primera vez hay que activar el enlace.</strong> Se hace una sola vez en cada cuaderno, desde el ordenador, y lleva un par de minutos. No hay que escribir nada:</p>
+<ol type="1">
+<li>En el cuaderno, abre el menú <em>Extensiones › Apps Script</em>. Se abre una pestaña nueva. No toques lo que aparece en ella.</li>
+<li>Arriba a la derecha, pulsa el botón azul <strong>Implementar › Nueva implementación</strong>.</li>
+<li>Junto a «Seleccionar tipo», pulsa la rueda dentada y elige <strong>Aplicación web</strong>.</li>
+<li>En «Ejecutar como», deja <strong>Yo</strong>. En «Quién tiene acceso», elige <strong>Cualquier usuario de educacion.navarra.es</strong>.</li>
+<li>Pulsa <strong>Implementar</strong>, acepta los permisos si los pide y cierra esa pestaña.</li>
+<li>Vuelve al cuaderno: <strong>📱 Abrir web app (móvil/tablet)</strong> ya muestra el enlace.</li>
+</ol>
+<p>Si no te aclaras, no pasa nada: puedes capturar desde el ordenador o con la hoja <code>Captura_Rapida</code> desde la app de Sheets del móvil (<a href="#sec-12-3">§12.3</a>).</p>
 <div id="fig-64-webapp-enlace" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Enlace de la web app">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-64-webapp-enlace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3318,7 +3332,7 @@ Figura 39: Enlace de la web app
 <p>Si sabes que la wifi del taller bloqueará Apps Script, prepara un <strong>paquete</strong> antes:</p>
 <ol type="1">
 <li>Con conexión, en la captura: <strong>⋯ › Preparar paquete sin conexión…</strong> (hasta 45 días).</li>
-<li>En el taller, abre <code>offline/captura-offline.html</code> en el navegador y carga el paquete. Se captura igual que en la web app.</li>
+<li>En el taller, abre la página <strong>Captura sin conexión</strong> de la web del manual (guárdala antes en el dispositivo, con el menú del navegador <em>Guardar página</em> o <em>Descargar</em>) y carga el paquete. Se captura igual que en la web app.</li>
 <li>Al terminar, <strong>Exportar capturas</strong>.</li>
 <li>Con conexión, <strong>⋯ › Importar capturas sin conexión…</strong>. Importar dos veces el mismo archivo no duplica nada.</li>
 </ol>
