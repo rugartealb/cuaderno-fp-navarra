@@ -56,6 +56,17 @@
   .boton.principal { background: var(--fp-primario); border-color: var(--fp-primario); color: var(--fp-sobre-primario); }
   .boton.principal:hover { background: var(--fp-primario-osc); border-color: var(--fp-primario-osc); }
   .boton svg { width: 20px; height: 20px; flex: none; }
+  /* Copia en Drive: debajo de las dos acciones, del mismo ancho que ambas y el doble de alto */
+  .bloque-acciones { display: inline-flex; flex-direction: column; max-width: 100%; }
+  .copia { width: 100%; min-height: 72px; margin: 0 0 14px; padding: 0 22px; gap: 14px; border-style: dashed; }
+  .copia svg { width: 26px; height: 26px; }
+  .copia span { display: flex; flex-direction: column; line-height: 1.25; }
+  .copia b { font-size: 1.08rem; }
+  .copia small { font-weight: 600; font-size: .85rem; color: var(--fp-texto-suave); }
+  a.copia { border-style: solid; border-color: var(--fp-info); color: var(--fp-info); }
+  a.copia:hover { background: var(--fp-superficie-2); }
+  .copia[aria-disabled="true"] { color: var(--fp-texto-suave); background: transparent; cursor: not-allowed; }
+  .copia[aria-disabled="true"]:hover { border-color: var(--fp-borde); }
   .detalle { color: var(--fp-texto-suave); font-size: .92rem; margin: 0; }
 
   .capturas { position: relative; padding: calc(23% - 44px) 0 48px 0; }  /* hueco para que el móvil no tape el texto */
@@ -91,6 +102,8 @@
     body { font-size: 16px; }
     .pasos { grid-template-columns: 1fr; gap: 18px; }
     .boton { width: 100%; justify-content: center; }
+    .bloque-acciones { display: flex; }
+    .copia { justify-content: flex-start; }
     .movil { width: 36%; right: 0; }
     .capturas { padding-top: calc(36% - 44px); }
   }
@@ -105,6 +118,7 @@
       <p class="marca">Cuaderno FP <span>· Formación Profesional</span></p>
       <h1>Manual de usuario del cuaderno del profesor para FP</h1>
       <p class="entrada">Plantilla de Google Sheets para planificar un módulo de FP, registrar evidencias y calcular propuestas de calificación por resultados de aprendizaje, según la OF 46/2026. Está en desarrollo y en pruebas.</p>
+      <div class="bloque-acciones">
       <div class="acciones">
         <a class="boton principal" href="manual.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5Z"/><path d="M8 7h7"/></svg>
@@ -114,6 +128,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           Descargar PDF
         </a>
+      </div>
+      <!-- Botón «Crear mi copia»: con la clave «plantilla» de plantillas/publicar.json (enlace …/copy de la hoja)
+           se activa; sin ella se muestra desactivado hasta la primera versión funcional. -->
+
+      <span class="boton copia" role="link" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        <span><b>Crear mi copia en Google Drive</b><small>Disponible con la primera versión funcional</small></span>
+      </span>
       </div>
       <p class="detalle num">PDF para imprimir o leer sin conexión · 12,7 MB</p>
     </div>
